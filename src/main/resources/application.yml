@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: ai-digest
+  profiles:
+    default: local
+
+app:
+  scheduler:
+    timezone: Asia/Seoul
+    morning-cron: "0 0 6 * * *"
+  newsletter:
+    generate-topic: newsletter.generate.request
+    generated-topic: newsletter.generated
+    dummy-api-base-url: http://localhost:8089

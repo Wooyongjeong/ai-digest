@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/v1/newsletters/generate"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "stockSymbol": "{{jsonPath request.body '$.stockSymbol'}}",
+      "targetDate": "{{jsonPath request.body '$.targetDate'}}",
+      "subject": "[{{jsonPath request.body '$.stockSymbol'}}] Morning Digest - {{jsonPath request.body '$.targetDate'}}",
+      "content": "<h2>{{jsonPath request.body '$.stockSymbol'}} Daily Digest</h2><p>Dummy API generated newsletter for {{jsonPath request.body '$.targetDate'}}.</p><ul><li>Market opened mixed with moderate volume.</li><li>Analyst sentiment remained neutral-to-positive.</li><li>Watch macro events and earnings calendar.</li></ul>",
+      "generatedAt": "{{now format='yyyy-MM-dd''T''HH:mm:ssXXX' timezone='Asia/Seoul'}}"
+    }
+  }
+}
